@@ -1,0 +1,10 @@
+description: "The file extensions IANA's media type registrations name, and the RFC 9110 media type each stands for."
+topics:
+  - standards
+  - iana
+  - media-types
+  - mime
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
