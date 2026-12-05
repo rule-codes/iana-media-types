@@ -1,4 +1,4 @@
-public import RFC_9110
+public import IETF_RFC_9110
 
 extension IANA.MediaTypes {
     /// A file extension that a media type registration names in its "File extension(s)" field (or the RFC that

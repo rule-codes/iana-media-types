@@ -23,7 +23,7 @@ let package = Package(
             name: "IANA Media Types",
             dependencies: [
                 .product(name: "IANA", package: "iana"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
