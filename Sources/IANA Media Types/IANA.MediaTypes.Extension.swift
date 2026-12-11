@@ -1,17 +1,11 @@
 public import IETF_RFC_9110
 
 extension IANA.MediaTypes {
-    /// A file extension that a media type registration names in its "File extension(s)" field (or the RFC that
-    /// registers the type names), given without its dot and in lower case.
-    public struct Extension: Sendable, Hashable {
-        /// The extension's text, lower case and without its dot.
+    @frozen public struct Extension: Sendable, Hashable {
         public let rawValue: String
 
-        /// The media type whose registration names this extension.
         public let mediaType: IETF.RFC.`9110`.MediaType
 
-        /// The registered extension `name`, compared without regard to case and given without its dot; nil for an
-        /// extension no registration below names.
         public init?(_ name: some StringProtocol) {
             let key = String(name).lowercased()
             guard let registered = Self.registered[key] else { return nil }
@@ -22,11 +16,8 @@ extension IANA.MediaTypes {
 }
 
 extension IANA.MediaTypes.Extension {
-    /// Every extension this package knows, in no particular order.
     public static var all: [Self] { registered.keys.compactMap { Self($0) } }
 
-    /// File extensions and the media type each names, as the IANA media type registrations give them in their
-    /// "File extension(s)" field (or the RFC that registers the type).
     static let registered: [String: (type: String, subtype: String)] = [
         "pdf": ("application", "pdf"),
         "json": ("application", "json"),
@@ -74,8 +65,6 @@ extension IANA.MediaTypes.Extension {
 }
 
 extension IETF.RFC.`9110`.MediaType {
-    /// The media type whose registration names `extension` as its file extension, compared without regard to case and
-    /// given without its dot; nil for an extension no registration names.
     public init?(extension name: String) {
         guard let registered = IANA.MediaTypes.Extension(name) else { return nil }
         self = registered.mediaType
