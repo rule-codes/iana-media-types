@@ -16,7 +16,7 @@ extension IANA.MediaTypes {
 }
 
 extension IANA.MediaTypes.Extension {
-    public static var all: [Self] { registered.keys.compactMap { Self($0) } }
+    public static let all: [Self] = registered.keys.compactMap { Self($0) }
 
     static let registered: [String: (type: String, subtype: String)] = [
         "pdf": ("application", "pdf"),
