@@ -77,4 +77,16 @@ extension IETF.RFC.`6838`.MediaType {
     public static let ttf = registered("font", "ttf")
 
     public static let otf = registered("font", "otf")
+
+    public static let javascript = registered("text", "javascript")
+
+    public static let rss = registered("application", "rss+xml")
+
+    public static let atom = registered("application", "atom+xml")
+
+    public static let multipartMixed = registered("multipart", "mixed")
+
+    public static let multipartAlternative = registered("multipart", "alternative")
+
+    public static let webmAudio = registered("audio", "webm")
 }
