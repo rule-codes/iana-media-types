@@ -16,14 +16,14 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iana", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-6838", branch: "main"),
     ],
     targets: [
         .target(
             name: "IANA Media Types",
             dependencies: [
                 .product(name: "IANA", package: "iana"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 6838", package: "ietf-rfc-6838"),
             ]
         ),
         .testTarget(

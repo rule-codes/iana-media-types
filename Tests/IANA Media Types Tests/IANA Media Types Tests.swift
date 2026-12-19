@@ -14,14 +14,14 @@ extension IANA.MediaTypes.Extension {
 
 extension IANA.MediaTypes.Extension.Test.Unit {
     @Test
-    func `a registered extension names its media type`() {
-        #expect(IETF.RFC.`9110`.MediaType(extension: "pdf") == IETF.RFC.`9110`.MediaType("application", "pdf"))
-        #expect(IETF.RFC.`9110`.MediaType(extension: "jpg") == IETF.RFC.`9110`.MediaType("image", "jpeg"))
-        #expect(IETF.RFC.`9110`.MediaType(extension: "md") == IETF.RFC.`9110`.MediaType("text", "markdown"))
-        #expect(IETF.RFC.`9110`.MediaType(extension: "eml") == IETF.RFC.`9110`.MediaType("message", "rfc822"))
+    func `a registered extension names its media type`() throws {
+        #expect(IETF.RFC.`6838`.MediaType(extension: "pdf") == (try IETF.RFC.`6838`.MediaType("application/pdf")))
+        #expect(IETF.RFC.`6838`.MediaType(extension: "jpg") == (try IETF.RFC.`6838`.MediaType("image/jpeg")))
+        #expect(IETF.RFC.`6838`.MediaType(extension: "md") == (try IETF.RFC.`6838`.MediaType("text/markdown")))
+        #expect(IETF.RFC.`6838`.MediaType(extension: "eml") == (try IETF.RFC.`6838`.MediaType("message/rfc822")))
         #expect(
-            IETF.RFC.`9110`.MediaType(extension: "docx")
-                == IETF.RFC.`9110`.MediaType("application", "vnd.openxmlformats-officedocument.wordprocessingml.document")
+            IETF.RFC.`6838`.MediaType(extension: "docx")
+                == (try IETF.RFC.`6838`.MediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
         )
     }
 
@@ -29,29 +29,37 @@ extension IANA.MediaTypes.Extension.Test.Unit {
     func `an extension keeps its text in lower case`() throws {
         let pdf = try #require(IANA.MediaTypes.Extension("PDF"))
         #expect(pdf.rawValue == "pdf")
-        #expect(pdf.mediaType == IETF.RFC.`9110`.MediaType("application", "pdf"))
+        #expect(pdf.mediaType == (try IETF.RFC.`6838`.MediaType("application/pdf")))
     }
 
     @Test
     func `every known extension names the media type its lookup gives`() {
         #expect(!IANA.MediaTypes.Extension.all.isEmpty)
         for known in IANA.MediaTypes.Extension.all {
-            #expect(IETF.RFC.`9110`.MediaType(extension: known.rawValue) == known.mediaType)
+            #expect(IETF.RFC.`6838`.MediaType(extension: known.rawValue) == known.mediaType)
         }
     }
 }
 
 extension IANA.MediaTypes.Extension.Test.`Edge Case` {
     @Test
-    func `an extension is compared without regard to case`() {
-        #expect(IETF.RFC.`9110`.MediaType(extension: "PDF") == IETF.RFC.`9110`.MediaType("application", "pdf"))
-        #expect(IETF.RFC.`9110`.MediaType(extension: "Html") == IETF.RFC.`9110`.MediaType("text", "html"))
+    func `an extension is compared without regard to case`() throws {
+        #expect(IETF.RFC.`6838`.MediaType(extension: "PDF") == (try IETF.RFC.`6838`.MediaType("application/pdf")))
+        #expect(IETF.RFC.`6838`.MediaType(extension: "Html") == (try IETF.RFC.`6838`.MediaType("text/html")))
     }
 
     @Test
     func `an extension no registration names has no media type`() {
-        #expect(IETF.RFC.`9110`.MediaType(extension: "unknownextension") == nil)
-        #expect(IETF.RFC.`9110`.MediaType(extension: "") == nil)
-        #expect(IETF.RFC.`9110`.MediaType(extension: ".pdf") == nil)
+        #expect(IETF.RFC.`6838`.MediaType(extension: "unknownextension") == nil)
+        #expect(IETF.RFC.`6838`.MediaType(extension: "") == nil)
+        #expect(IETF.RFC.`6838`.MediaType(extension: ".pdf") == nil)
+    }
+}
+
+extension IANA.MediaTypes.Extension.Test.Unit {
+    @Test
+    func `a registered constant is its media type`() throws {
+        #expect(IETF.RFC.`6838`.MediaType.json == (try IETF.RFC.`6838`.MediaType("application/json")))
+        #expect(IETF.RFC.`6838`.MediaType.svg.suffix?.rawValue == "xml")
     }
 }

@@ -1,16 +1,16 @@
-public import IETF_RFC_9110
+public import IETF_RFC_6838
 
 extension IANA.MediaTypes {
     @frozen public struct Extension: Sendable, Hashable {
         public let rawValue: String
 
-        public let mediaType: IETF.RFC.`9110`.MediaType
+        public let mediaType: IETF.RFC.`6838`.MediaType
 
         public init?(_ name: some StringProtocol) {
             let key = String(name).lowercased()
             guard let registered = Self.registered[key] else { return nil }
             self.rawValue = key
-            self.mediaType = IETF.RFC.`9110`.MediaType(registered.type, registered.subtype)
+            self.mediaType = .registered(registered.type, registered.subtype)
         }
     }
 }
@@ -64,7 +64,7 @@ extension IANA.MediaTypes.Extension {
     ]
 }
 
-extension IETF.RFC.`9110`.MediaType {
+extension IETF.RFC.`6838`.MediaType {
     public init?(extension name: String) {
         guard let registered = IANA.MediaTypes.Extension(name) else { return nil }
         self = registered.mediaType
