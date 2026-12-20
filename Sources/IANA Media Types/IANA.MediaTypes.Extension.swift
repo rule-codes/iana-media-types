@@ -6,8 +6,8 @@ extension IANA.MediaTypes {
 
         public let mediaType: IETF.RFC.`6838`.MediaType
 
-        public init?(_ name: some StringProtocol) {
-            let key = String(name).lowercased()
+        public init?(_ name: String) {
+            let key = name.lowercased()
             guard let registered = Self.registered[key] else { return nil }
             self.rawValue = key
             self.mediaType = .registered(registered.type, registered.subtype)
