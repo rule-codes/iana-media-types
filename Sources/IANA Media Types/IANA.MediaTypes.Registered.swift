@@ -84,6 +84,8 @@ extension IETF.RFC.`6838`.MediaType {
 
     public static let atom = registered("application", "atom+xml")
 
+    public static let feedJSON = registered("application", "feed+json")
+
     public static let multipartMixed = registered("multipart", "mixed")
 
     public static let multipartAlternative = registered("multipart", "alternative")

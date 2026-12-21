@@ -61,5 +61,6 @@ extension IANA.MediaTypes.Extension.Test.Unit {
     func `a registered constant is its media type`() throws {
         #expect(IETF.RFC.`6838`.MediaType.json == (try IETF.RFC.`6838`.MediaType("application/json")))
         #expect(IETF.RFC.`6838`.MediaType.svg.suffix?.rawValue == "xml")
+        #expect(IETF.RFC.`6838`.MediaType.feedJSON == (try IETF.RFC.`6838`.MediaType("application/feed+json")))
     }
 }
