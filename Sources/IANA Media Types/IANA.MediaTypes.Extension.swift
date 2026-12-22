@@ -1,7 +1,7 @@
 public import IETF_RFC_6838
 
 extension IANA.MediaTypes {
-    @frozen public struct Extension: Sendable, Hashable {
+    @frozen public struct Extension: Hashable {
         public let rawValue: String
 
         public let mediaType: IETF.RFC.`6838`.MediaType
