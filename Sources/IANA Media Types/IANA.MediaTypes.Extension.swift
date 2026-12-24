@@ -61,6 +61,20 @@ extension IANA.MediaTypes.Extension {
         "wav": ("audio", "wav"),
         "mp4": ("video", "mp4"),
         "mov": ("video", "quicktime"),
+        "webm": ("video", "webm"),
+        "css": ("text", "css"),
+        "js": ("text", "javascript"),
+        "mjs": ("text", "javascript"),
+        "wasm": ("application", "wasm"),
+        "webmanifest": ("application", "manifest+json"),
+        "atom": ("application", "atom+xml"),
+        "rss": ("application", "rss+xml"),
+        "avif": ("image", "avif"),
+        "ico": ("image", "x-icon"),
+        "woff": ("font", "woff"),
+        "woff2": ("font", "woff2"),
+        "ttf": ("font", "ttf"),
+        "otf": ("font", "otf"),
     ]
 }
 

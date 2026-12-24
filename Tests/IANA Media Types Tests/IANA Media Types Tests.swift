@@ -41,6 +41,16 @@ extension IANA.MediaTypes.Extension.Test.Unit {
     }
 }
 
+extension IANA.MediaTypes.Extension.Test.Unit {
+    @Test(arguments: [
+        ("css", "text/css"), ("js", "text/javascript"), ("mjs", "text/javascript"), ("wasm", "application/wasm"),
+        ("webmanifest", "application/manifest+json"), ("woff2", "font/woff2"), ("ico", "image/x-icon"),
+    ])
+    func `an extension a web site serves names its media type`(name: String, type: String) throws {
+        #expect(IETF.RFC.`6838`.MediaType(extension: name) == (try IETF.RFC.`6838`.MediaType(type)))
+    }
+}
+
 extension IANA.MediaTypes.Extension.Test.`Edge Case` {
     @Test
     func `an extension is compared without regard to case`() throws {
