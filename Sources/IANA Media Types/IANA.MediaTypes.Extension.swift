@@ -24,6 +24,7 @@ extension IANA.MediaTypes.Extension {
         "xml": ("application", "xml"),
         "zip": ("application", "zip"),
         "gz": ("application", "gzip"),
+        "tar": ("application", "x-tar"),
         "rtf": ("application", "rtf"),
         "doc": ("application", "msword"),
         "xls": ("application", "vnd.ms-excel"),

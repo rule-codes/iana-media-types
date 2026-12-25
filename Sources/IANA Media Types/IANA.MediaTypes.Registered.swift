@@ -38,6 +38,8 @@ extension IETF.RFC.`6838`.MediaType {
 
     public static let gzip = registered("application", "gzip")
 
+    public static let tar = registered("application", "x-tar")
+
     public static let octetStream = registered("application", "octet-stream")
 
     public static let formUrlEncoded = registered("application", "x-www-form-urlencoded")
