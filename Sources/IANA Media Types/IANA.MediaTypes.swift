@@ -1,5 +1,5 @@
 public import IANA
 
 extension IANA {
-    @frozen public enum MediaTypes {}
+    public enum MediaTypes {}
 }
