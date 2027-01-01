@@ -76,3 +76,15 @@ extension IANA.MediaTypes.Extension.Test.Unit {
         #expect(IETF.RFC.`6838`.MediaType.feedJSON == (try IETF.RFC.`6838`.MediaType("application/feed+json")))
     }
 }
+
+extension IANA.MediaTypes.Extension.Test.Unit {
+    @Test
+    func `text, JSON and XML are textual`() throws {
+        for name in ["text/csv", "application/json", "application/problem+json", "application/xml", "image/svg+xml"] {
+            #expect(try IETF.RFC.`6838`.MediaType(name).isTextual)
+        }
+        for name in ["application/octet-stream", "application/zip", "image/png"] {
+            #expect(try !IETF.RFC.`6838`.MediaType(name).isTextual)
+        }
+    }
+}
